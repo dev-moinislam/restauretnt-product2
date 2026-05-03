@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Autentico | Premium Italian Provisions</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">L'Autentico</h1>
+        </div>
+    </header>
+
+    <section class="products-header">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <p class="section-subtitle">Authentic Italian ingredients, carefully selected</p>
+        </div>
+    </section>
+
+    <main class="product-showcase">
+        <div class="container">
+            <!-- Search and Sort Controls -->
+            <div class="controls-top">
+                <div class="search-container">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                </div>
+                <div class="sort-container">
+                    <label for="sortSelect" class="sort-label">Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="default">Recommended</option>
+                        <option value="name">Name (A–Z)</option>
+                        <option value="category">Category</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filters-container" id="filterContainer">
+                    <button class="filter-btn active" data-filter="All">
+                        All <span class="count">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Beverages">
+                        Beverages <span class="count">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Pasta & Flour">
+                        Pasta & Flour <span class="count">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Cheese & Dairy">
+                        Cheese & Dairy <span class="count">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Meat & Cold Cuts">
+                        Meat & Cold Cuts <span class="count">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Vegetables & Preserved">
+                        Vegetables & Preserved <span class="count">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Desserts">
+                        Desserts <span class="count">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Ice Cream">
+                        Ice Cream <span class="count">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Oils & Condiments">
+                        Oils & Condiments <span class="count">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+            
+            <div id="noResults" class="no-results hidden">
+                <p>No products found matching your search.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 L'Autentico Provisions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // Product Database
+        const products = [
+            { category: "Beverages", name: "Bio Sicilia Aranciata Rossa", packaging: "12x bottles" },
+            { category: "Beverages", name: "Bio Sicilia Limonata", packaging: "12x bottles" },
+            { category: "Beverages", name: "Bio Sicilia Chinotto", packaging: "12x bottles" },
+            { category: "Beverages", name: "JOLLY Pera", packaging: "8x6x125 ml" },
+            { category: "Beverages", name: "JOLLY Pesca", packaging: "8x6x125 ml" },
+            
+            { category: "Pasta & Flour", name: "Spaghetti De Cecco", packaging: "24 x 500g" },
+            { category: "Pasta & Flour", name: "Penne De Cecco", packaging: "24 x 500g" },
+            { category: "Pasta & Flour", name: "Linguine De Cecco", packaging: "24 x 500g" },
+            { category: "Pasta & Flour", name: "Caputo Flour", packaging: "25 kg" },
+            { category: "Pasta & Flour", name: "Semola Rimacinata", packaging: "25 kg" },
+            
+            { category: "Cheese & Dairy", name: "Mozzarella Julienne", packaging: "2.5 kg" },
+            { category: "Cheese & Dairy", name: "Burrata", packaging: "2 kg" },
+            { category: "Cheese & Dairy", name: "Buffelmozzarella", packaging: "125g x 6" },
+            { category: "Cheese & Dairy", name: "Pecorino Romano", packaging: "3 kg" },
+            { category: "Cheese & Dairy", name: "Gorgonzola", packaging: "1.5 kg" },
+            
+            { category: "Meat & Cold Cuts", name: "Salami Milano", packaging: "Available in whole cuts" },
+            { category: "Meat & Cold Cuts", name: "Prosciutto Crudo", packaging: "Available in whole cuts" },
+            { category: "Meat & Cold Cuts", name: "Prosciutto di Parma", packaging: "Available in whole cuts" },
+            { category: "Meat & Cold Cuts", name: "Pancetta Affumicata", packaging: "Available in whole cuts" },
+            { category: "Meat & Cold Cuts", name: "Spianata Piccante", packaging: "Available in whole cuts" },
+            
+            { category: "Vegetables & Preserved", name: "San Marzano Tomatoes", packaging: "400g x 24" },
+            { category: "Vegetables & Preserved", name: "Polpa di Pomodoro", packaging: "10 kg" },
+            { category: "Vegetables & Preserved", name: "Grilled Zucchini", packaging: "3 kg" },
+            { category: "Vegetables & Preserved", name: "Olives Nocellara", packaging: "3 kg" },
+            
+            { category: "Desserts", name: "Tiramisu", packaging: "9 x 110g" },
+            { category: "Desserts", name: "Cheesecake Strawberry", packaging: "1300g" },
+            { category: "Desserts", name: "Cannolo Pistachio", packaging: "1.5 kg" },
+            { category: "Desserts", name: "Cannolo Chocolate", packaging: "1.5 kg" },
+            
+            { category: "Ice Cream", name: "Vanilla Gelato", packaging: "3L" },
+            { category: "Ice Cream", name: "Pistachio Gelato", packaging: "3L" },
+            { category: "Ice Cream", name: "Chocolate Gelato", packaging: "3L" },
+            { category: "Ice Cream", name: "Mango Gelato", packaging: "3L" },
+            
+            { category: "Oils & Condiments", name: "Extra Virgin Olive Oil", packaging: "5L" },
+            { category: "Oils & Condiments", name: "Balsamico Vinegar", packaging: "Available in whole bottles" },
+            { category: "Oils & Condiments", name: "Tartufata Sauce", packaging: "Available in jars" }
+        ];
+
+        // State
+        let currentFilter = 'All';
+        let currentSearch = '';
+        let currentSort = 'default';
+
+        // DOM Elements
+        const grid = document.getElementById('productGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const sortSelect = document.getElementById('sortSelect');
+        const noResults = document.getElementById('noResults');
+
+        // Initialization
+        function init() {
+            updateCounts();
+            renderProducts();
+            
+            // Event Listeners
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    const target = e.currentTarget;
+                    target.classList.add('active');
+                    currentFilter = target.getAttribute('data-filter');
+                    
+                    // Add micro-interaction click feedback
+                    target.style.transform = 'scale(0.95)';
+                    setTimeout(() => target.style.transform = '', 150);
+                    
+                    renderProducts();
+                });
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value.toLowerCase();
+                renderProducts();
+            });
+
+            sortSelect.addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderProducts();
+            });
+        }
+
+        // Compute counts and update filter buttons
+        function updateCounts() {
+            const counts = { 'All': products.length };
+            
+            products.forEach(p => {
+                counts[p.category] = (counts[p.category] || 0) + 1;
+            });
+
+            filterBtns.forEach(btn => {
+                const cat = btn.getAttribute('data-filter');
+                const countSpan = btn.querySelector('.count');
+                if (countSpan && counts[cat] !== undefined) {
+                    countSpan.textContent = counts[cat];
+                }
+            });
+        }
+
+        // Filter, Search, Sort and Render
+        function renderProducts() {
+            // 1. Filter
+            let filtered = products.filter(p => {
+                const matchesCategory = currentFilter === 'All' || p.category === currentFilter;
+                const matchesSearch = p.name.toLowerCase().includes(currentSearch);
+                return matchesCategory && matchesSearch;
+            });
+
+            // 2. Sort
+            if (currentSort === 'name') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (currentSort === 'category') {
+                filtered.sort((a, b) => a.category.localeCompare(b.category));
+            }
+
+            // 3. Render
+            grid.innerHTML = '';
+            
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                
+                filtered.forEach((p, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.style.animationDelay = `${index * 0.05}s`;
+                    
+                    // Use a reliable placeholder service (source.unsplash is deprecated)
+                    const keyword = p.category.split(' ')[0].toLowerCase();
+                    const imageUrl = `https://loremflickr.com/500/500/italian,${keyword}?lock=${index + 1}`;
+
+                    card.innerHTML = `
+                        <div class="image-wrapper">
+                            <img src="${imageUrl}" alt="${p.name}" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${p.name}</h3>
+                            <p class="product-packaging">${p.packaging}</p>
+                        </div>
+                    `;
+                    
+                    // Subtle click feedback
+                    card.addEventListener('mousedown', () => {
+                        card.style.transform = 'scale(0.98)';
+                    });
+                    card.addEventListener('mouseup', () => {
+                        card.style.transform = '';
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = '';
+                    });
+
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        // Run
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
